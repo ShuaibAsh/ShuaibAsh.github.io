@@ -1,0 +1,3 @@
+var e=e=>{let t=e.closest(`.verse`);return[t?.querySelector(`.quran`)?.textContent,t?.querySelector(`.translation[lang]`)?.textContent,e.dataset.copyCard].filter(Boolean).join(`
+
+`)};document.addEventListener(`click`,async t=>{let n=t.target,r=n.closest(`[data-copy], [data-copy-card]`);if(r){try{await navigator.clipboard.writeText(r.dataset.copy??e(r));let t=r.querySelector(`span`);if(t){let e=t.textContent;t.textContent=document.body.dataset.copied??`✓`,setTimeout(()=>t.textContent=e,1500)}}catch{}return}let i=n.closest(`[data-share]`);if(i){let e=new URL(i.dataset.share,location.origin).href;if(navigator.share)try{await navigator.share({title:i.dataset.shareTitle,url:e})}catch{}else window.open(`https://wa.me/?text=${encodeURIComponent(e)}`,`_blank`,`noopener`)}});
